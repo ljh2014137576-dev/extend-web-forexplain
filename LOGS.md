@@ -80,3 +80,18 @@
 - 密钥移到扩展目录外 `G:\extend-web-forexplain.pem`（Chrome 打包机制要求）
 - 用同一把密钥重新打包：dist/extend-web-forexplain.crx（68 KB，内部 manifest version 0.2.0，Cr24 v3 验证通过）
 - 重新打包命令：`chrome --pack-extension="G:\extend-forexplain" --pack-extension-key="G:\extend-web-forexplain.pem"`
+
+
+## 2026-08-09 会话 5：精简释义输出结构
+
+### 完成
+- 按用户要求，DeepSeek 提示词只保留两部分：「在本页语境中的含义」「延伸」，去掉「释义」「页面示例」
+- 同步更新 docs/SPEC.md 契约中的提示词模板
+- 语法检查 + 冒烟测试 6/6 通过
+- 重新打包 CRX（v0.2.0，复用 G:\extend-web-forexplain.pem）
+
+### 提交
+- `[待填写]`
+
+### 下一步
+- 浏览器实测：释义气泡只显示「在本页语境中的含义」与「延伸」两部分

@@ -59,7 +59,7 @@ fetch(customEndpoint, {
     model, temperature: 0.3, max_tokens: 1200, stream: false,
     messages: [
       { role: 'system', content: '你是一个类似 macOS 词典的释义助手。用户会给你「选中的词/术语」和它所在网页的完整文本。请结合网页上下文，用 ' + explainLanguage + ' 解释这个词的含义。' },
-      { role: 'user', content: '选中的词：' + selection + '\n\n网页上下文：\n' + pageText + '\n\n请用以下结构回答（Markdown）：\n1. **释义**：简洁准确\n2. **在本页语境中的含义**：结合上下文\n3. **页面示例**：从上下文摘录一句用到该词的句子\n4. **延伸**（可选）：常见用法或同义词' }
+      { role: 'user', content: '选中的词：' + selection + '\n\n网页上下文：\n' + pageText + '\n\n请用以下结构回答（Markdown）：\n1. **在本页语境中的含义**：结合上下文\n2. **延伸**（可选）：常见用法或同义词' }
     ]
   })
 })

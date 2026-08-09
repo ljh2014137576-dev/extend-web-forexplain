@@ -53,10 +53,8 @@ async function callDeepSeek(settings, selection, pageText) {
   const userContent = '选中的词：' + selection +
     '\n\n网页上下文：\n' + pageText +
     '\n\n请用以下结构回答（Markdown）：\n' +
-    '1. **释义**：简洁准确\n' +
-    '2. **在本页语境中的含义**：结合上下文\n' +
-    '3. **页面示例**：从上下文摘录一句用到该词的句子\n' +
-    '4. **延伸**（可选）：常见用法或同义词';
+    '1. **在本页语境中的含义**：结合上下文\n' +
+    '2. **延伸**（可选）：常见用法或同义词';
 
   let response;
   try {
