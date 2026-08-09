@@ -37,3 +37,20 @@
 ### 下一步
 - 在浏览器中加载扩展（chrome://extensions → 开发者模式 → 加载已解压），用真实 DeepSeek API Key 联调
 - 按需增强：气泡内可复制、暗色模式、多标签页状态、自定义快捷键提示同步
+
+
+## 2026-08-09 会话 3：打包 CRX
+
+### 完成
+- 本机 Chrome（C:\Program Files\Google\Chrome\Application\chrome.exe）执行 `--pack-extension` 官方打包
+- 生成签名 CRX3 文件：`dist/extend-web-forexplain.crx`（约 30 KB）
+- 首次打包生成 RSA 私钥 `extend-web-forexplain.pem`（保留在仓库根目录但已被 .gitignore 忽略，绝不提交；以后重新打包复用此钥，扩展 ID 不变）
+- 验证：CRX3 魔数 Cr24 + 版本 3 + zip 内容完整（manifest/background/content/options/popup/icons 齐全）
+- 清理了打包时在 G:\ 根目录生成的临时文件
+
+### 提交
+- `[待填写]` chore: 打包 CRX 产物并记录日志
+
+### 下一步
+- 安装测试：开发者模式拖入 `dist/extend-web-forexplain.crx` 或直接加载已解压目录
+- 如需重新打包：`chrome --pack-extension="G:\extend-forexplain" --pack-extension-key="G:\extend-forexplain\extend-web-forexplain.pem"`

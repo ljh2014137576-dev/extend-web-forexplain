@@ -17,3 +17,6 @@ build/
 # Local secrets
 .env
 .env.local
+
+# 扩展签名私钥（绝不提交；重新打包用）
+*.pem
