@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>网页词典助手 - 设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="wdfx-card">
+    <h1 class="wdfx-title">网页词典助手</h1>
+    <p class="wdfx-subtitle">配置 DeepSeek 接口，在网页中选中词即可获得结合上下文的释义。</p>
+
+    <form id="wdfx-form" class="wdfx-form" novalidate>
+      <!-- API Key（密码框 + 显示/隐藏切换） -->
+      <div class="wdfx-field">
+        <label class="wdfx-label" for="wdfx-api-key">API Key</label>
+        <div class="wdfx-password-row">
+          <input type="password" id="wdfx-api-key" class="wdfx-input" placeholder="sk-…（在 platform.deepseek.com 获取）" autocomplete="off" spellcheck="false" />
+          <button type="button" id="wdfx-toggle-key" class="wdfx-btn wdfx-btn-ghost">显示</button>
+        </div>
+      </div>
+
+      <!-- 模型 -->
+      <div class="wdfx-field">
+        <label class="wdfx-label" for="wdfx-model">模型</label>
+        <select id="wdfx-model" class="wdfx-input wdfx-select">
+          <option value="deepseek-chat">deepseek-chat（通用对话）</option>
+          <option value="deepseek-reasoner">deepseek-reasoner（深度推理）</option>
+        </select>
+      </div>
+
+      <!-- 解释语言 -->
+      <div class="wdfx-field">
+        <label class="wdfx-label" for="wdfx-language">解释语言</label>
+        <input type="text" id="wdfx-language" class="wdfx-input" placeholder="中文" />
+        <p class="wdfx-field-hint">释义气泡使用的语言，例如：中文、English、日本語。</p>
+      </div>
+
+      <!-- 最大上下文长度 -->
+      <div class="wdfx-field">
+        <label class="wdfx-label" for="wdfx-context">最大上下文长度（字符）</label>
+        <input type="number" id="wdfx-context" class="wdfx-input" min="1000" max="80000" step="500" />
+        <p class="wdfx-field-hint">发送给 DeepSeek 的页面文本上限（1000 – 80000，默认 30000）。超出时优先保留选中词所在段落。</p>
+      </div>
+
+      <!-- 自定义接口地址（高级） -->
+      <div class="wdfx-field">
+        <label class="wdfx-label" for="wdfx-endpoint">自定义接口地址<span class="wdfx-badge">高级</span></label>
+        <input type="text" id="wdfx-endpoint" class="wdfx-input wdfx-code" spellcheck="false" placeholder="https://api.deepseek.com/chat/completions" />
+        <p class="wdfx-field-hint">OpenAI 兼容的 /chat/completions 接口地址，一般无需修改。</p>
+      </div>
+
+      <!-- 操作按钮 -->
+      <div class="wdfx-actions">
+        <button type="button" id="wdfx-test" class="wdfx-btn wdfx-btn-secondary">测试连接</button>
+        <button type="submit" id="wdfx-save" class="wdfx-btn wdfx-btn-primary">保存</button>
+      </div>
+      <p id="wdfx-message" class="wdfx-message" role="status" aria-live="polite"></p>
+    </form>
+
+    <footer class="wdfx-privacy">
+      <strong>隐私说明</strong>
+      <p>API Key 仅保存在浏览器本地（chrome.storage.local），不会上传到任何第三方服务器。触发释义时，选中的词与页面文本会发送给 DeepSeek 处理。</p>
+    </footer>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -13,10 +13,27 @@
 - 计划：主 agent 负责规划/修复/合并，子 agent 负责执行实现
 
 ### 提交
-- 首次提交：项目骨架 + 规格文档（待推送）
+- `7830e10` chore: 初始化项目骨架与规格文档（README/LOGS/SPEC/icons）
+
+## 2026-08-09 会话 2：实现（子代理执行 + 主 agent 审查修复）
+
+### 完成
+- 按 docs/SPEC.md 契约，派 3 个子代理并行实现（各自写不重叠的文件）：
+  - Descartes：manifest.json + background/service-worker.js（快捷键 Alt+D、DeepSeek API 调用、LOOKUP/GET_SETTINGS 消息协议）
+  - Popper：content/content.js + content/content.css（选区检测、悬浮按钮、macOS 风格释义气泡、整页上下文截取）
+  - Pascal：options 设置页（API Key/模型/语言/上下文长度/接口地址/测试连接）+ popup 弹窗
+- 主 agent 逐文件审查，修复问题：
+  - 修复 1：`deepseek-reasoner` 不支持 `temperature` 采样参数，改为按模型组装请求体（reasoner 不带 temperature）
+  - 修复 2：新增 `scripts/check.js` 全量语法检查工具
+  - 修复 3：新增 `scripts/smoke-test.js` 后台逻辑冒烟测试（模拟 chrome API + fetch）
+- 验证结果：
+  - 全部 JS + manifest JSON 语法检查通过
+  - 冒烟测试 6 项全过（LOOKUP 成功/无 key 短路/HTTP 401 透出/GET_SETTINGS/网络异常/manifest 引用齐全）
+  - renderMarkdown XSS 安全验证通过（HTML 先转义再渲染）
+
+### 提交
+- `[待填写]` feat: 完成词典插件实现（manifest/background/content/options/popup）+ 验证脚本
 
 ### 下一步
-- 实现 manifest + background（DeepSeek API）
-- 实现 content（选中检测 + 悬浮按钮 + 释义气泡）
-- 实现 options（API Key 设置）+ popup
-- 验证、修复错误、合并、推送
+- 在浏览器中加载扩展（chrome://extensions → 开发者模式 → 加载已解压），用真实 DeepSeek API Key 联调
+- 按需增强：气泡内可复制、暗色模式、多标签页状态、自定义快捷键提示同步

@@ -1,0 +1,84 @@
+/* popup 弹窗样式：简洁小弹窗，宽度约 280px */
+:root {
+  --wdfx-border: #e3e6ea;
+  --wdfx-text: #1f2328;
+  --wdfx-muted: #6b7280;
+  --wdfx-primary: #2563eb;
+  --wdfx-primary-hover: #1d4ed8;
+  --wdfx-ok: #15803d;
+  --wdfx-missing: #b45309;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 280px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--wdfx-text);
+  background: #ffffff;
+}
+
+.wdfx-popup { padding: 14px 14px 12px; }
+
+.wdfx-header { margin-bottom: 10px; }
+.wdfx-title { font-size: 14px; font-weight: 700; }
+
+/* 状态卡片 */
+.wdfx-status-card {
+  border: 1px solid var(--wdfx-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+}
+
+.wdfx-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0;
+}
+.wdfx-label { color: var(--wdfx-muted); }
+.wdfx-value { font-weight: 600; text-align: right; word-break: break-all; }
+.wdfx-ok { color: var(--wdfx-ok); }
+.wdfx-missing { color: var(--wdfx-missing); }
+
+/* 打开设置按钮 */
+.wdfx-btn {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #ffffff;
+  background: var(--wdfx-primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.wdfx-btn:hover { background: var(--wdfx-primary-hover); }
+
+/* 使用提示 */
+.wdfx-hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--wdfx-muted);
+  text-align: center;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0 4px;
+  font-size: 11px;
+  font-family: inherit;
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+}

@@ -1,0 +1,143 @@
+/* content.css - 网页词典助手：悬浮释义按钮与 popover 的全部样式（全部使用 wdfx- 前缀，避免污染页面） */
+
+/* ---------- 悬浮按钮（纯 CSS 放大镜小词典图标，不依赖图片） ---------- */
+.wdfx-btn {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  display: none;                    /* 由 JS 控制显示 */
+  align-items: center;
+  justify-content: center;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2) !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  box-sizing: border-box !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  outline: none !important;
+}
+.wdfx-btn:hover { background: #f3f4f6 !important; }
+.wdfx-btn:active { transform: scale(0.94); }
+
+/* 放大镜镜片：圆圈 */
+.wdfx-btn-icon {
+  position: relative;
+  display: block;
+  width: 12px !important;
+  height: 12px !important;
+  border: 2px solid #2563eb !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+}
+/* 放大镜手柄 */
+.wdfx-btn-icon::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  width: 6px;
+  height: 2px;
+  background: #2563eb !important;
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
+/* ---------- popover：macOS 词典风格 ---------- */
+.wdfx-popover {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  display: block;
+  box-sizing: border-box !important;
+  width: auto !important;
+  max-width: 380px !important;
+  max-height: 420px !important;
+  overflow: auto !important;
+  padding: 14px !important;
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: #1f2937 !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;
+  text-align: left !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+/* ---------- loading 状态：小旋转动画 ---------- */
+.wdfx-loading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  color: #6b7280 !important;
+}
+.wdfx-spinner {
+  flex: none;
+  width: 14px !important;
+  height: 14px !important;
+  border: 2px solid #e5e7eb !important;
+  border-top-color: #2563eb !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+  animation: wdfx-spin 0.8s linear infinite !important;
+}
+@keyframes wdfx-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- success 状态：渲染结果 ---------- */
+.wdfx-result p {
+  margin: 0 0 8px !important;
+}
+.wdfx-result p:last-child {
+  margin-bottom: 0 !important;
+}
+.wdfx-result ul {
+  margin: 0 0 8px !important;
+  padding-left: 20px !important;
+}
+.wdfx-result ul:last-child {
+  margin-bottom: 0 !important;
+}
+.wdfx-result li {
+  margin: 2px 0 !important;
+}
+.wdfx-result strong {
+  font-weight: 600 !important;
+}
+
+/* ---------- error 状态：红字 + 设置按钮 ---------- */
+.wdfx-error .wdfx-error-text {
+  color: #dc2626 !important;
+  margin: 0 0 10px !important;
+}
+.wdfx-settings-btn {
+  display: inline-block;
+  padding: 6px 14px !important;
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  color: #ffffff !important;
+  background: #2563eb !important;
+  border: none !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  font-family: inherit !important;
+}
+.wdfx-settings-btn:hover {
+  background: #1d4ed8 !important;
+}
