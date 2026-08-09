@@ -49,7 +49,8 @@
 - 清理了打包时在 G:\ 根目录生成的临时文件
 
 ### 提交
-- `[待填写]` chore: 打包 CRX 产物并记录日志
+- `74dd370` chore: 打包 CRX 产物并记录日志
+- `0c8b35f` chore: 添加 CRX 产物（dist/extend-web-forexplain.crx）
 
 ### 下一步
 - 安装测试：开发者模式拖入 `dist/extend-web-forexplain.crx` 或直接加载已解压目录
