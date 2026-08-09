@@ -44,7 +44,7 @@
 ### 完成
 - 本机 Chrome（C:\Program Files\Google\Chrome\Application\chrome.exe）执行 `--pack-extension` 官方打包
 - 生成签名 CRX3 文件：`dist/extend-web-forexplain.crx`（约 30 KB）
-- 首次打包生成 RSA 私钥 `extend-web-forexplain.pem`（保留在仓库根目录但已被 .gitignore 忽略，绝不提交；以后重新打包复用此钥，扩展 ID 不变）
+- 首次打包生成 RSA 私钥（`.pem`）。注意：Chrome 不允许扩展目录内包含 .pem（会把私钥打进 CRX），密钥存放在扩展目录外：`G:\extend-web-forexplain.pem`，绝不提交到 GitHub
 - 验证：CRX3 魔数 Cr24 + 版本 3 + zip 内容完整（manifest/background/content/options/popup/icons 齐全）
 - 清理了打包时在 G:\ 根目录生成的临时文件
 
@@ -55,3 +55,28 @@
 ### 下一步
 - 安装测试：开发者模式拖入 `dist/extend-web-forexplain.crx` 或直接加载已解压目录
 - 如需重新打包：`chrome --pack-extension="G:\extend-forexplain" --pack-extension-key="G:\extend-forexplain\extend-web-forexplain.pem"`
+
+
+## 2026-08-09 会话 4：设置页增强（v0.2.0）
+
+### 完成
+- 设置页改为独立标签页（manifest `options_ui.open_in_tab: true`，版本升到 0.2.0）
+- 新增「显示放大镜图标」开关（`showFloatingButton`，默认 true）：关闭后选中文字不再显示悬浮按钮，快捷键仍可释义；content 通过 `chrome.storage.onChanged` 实时生效
+- 新增「自定义快捷键」（`customShortcut`，默认空=关闭）：设置页点击输入框按组合键捕获；content 在 document 捕获阶段匹配，有选区才触发；浏览器级 Alt+D 仍可用（chrome://extensions/shortcuts 可改）
+- 子代理执行：Parfit（content）、Aquinas（options/popup）
+- 主 agent 验证：
+  - 全量语法检查 + 冒烟测试 6/6 通过
+  - content 与 options 快捷键归一化行为对比：14 个用例中 13 个完全一致，唯一差异（`+` 键）被 options 拒绝保存，不会产生实际不一致
+  - 校验规则验证：空=关闭、Alt+Shift+K 合法、单字母无修饰非法
+
+### 提交
+- `[待填写]`
+
+### 下一步
+- 重新打包 CRX（复用 .pem 保持扩展 ID 不变），提交推送
+- 浏览器实测：开关放大镜、自定义快捷键、独立设置页
+
+### 补充（重新打包 v0.2.0）
+- 密钥移到扩展目录外 `G:\extend-web-forexplain.pem`（Chrome 打包机制要求）
+- 用同一把密钥重新打包：dist/extend-web-forexplain.crx（68 KB，内部 manifest version 0.2.0，Cr24 v3 验证通过）
+- 重新打包命令：`chrome --pack-extension="G:\extend-forexplain" --pack-extension-key="G:\extend-web-forexplain.pem"`

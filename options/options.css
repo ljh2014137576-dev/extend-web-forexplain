@@ -84,6 +84,28 @@ body {
 
 .wdfx-field-hint { margin: 5px 0 0; font-size: 12px; color: var(--wdfx-muted); }
 
+/* 显示放大镜图标 checkbox */
+.wdfx-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.wdfx-checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--wdfx-primary);
+}
+
+/* 自定义快捷键捕获行 */
+.wdfx-shortcut-row { display: flex; gap: 8px; }
+.wdfx-shortcut-row .wdfx-input { flex: 1; min-width: 0; }
+.wdfx-shortcut-input { cursor: text; font-family: "SF Mono", Consolas, "Courier New", monospace; font-size: 13px; }
+
+/* 快捷键内联错误提示（默认 hidden，由 JS 控制显示） */
+.wdfx-field-error { margin: 5px 0 0; font-size: 12px; color: var(--wdfx-danger); }
+
 /* API Key 密码框 + 切换按钮 */
 .wdfx-password-row { display: flex; gap: 8px; }
 .wdfx-password-row .wdfx-input { flex: 1; min-width: 0; }

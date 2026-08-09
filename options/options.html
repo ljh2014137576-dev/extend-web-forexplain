@@ -37,6 +37,26 @@
         <p class="wdfx-field-hint">释义气泡使用的语言，例如：中文、English、日本語。</p>
       </div>
 
+      <!-- 显示放大镜图标 -->
+      <div class="wdfx-field">
+        <label class="wdfx-label wdfx-checkbox-label" for="wdfx-show-button">
+          <input type="checkbox" id="wdfx-show-button" class="wdfx-checkbox" checked />
+          <span>显示放大镜图标</span>
+        </label>
+        <p class="wdfx-field-hint">选中文字时在右下角显示悬浮释义按钮。</p>
+      </div>
+
+      <!-- 自定义快捷键（聚焦后按下组合键实时捕获） -->
+      <div class="wdfx-field">
+        <label class="wdfx-label" for="wdfx-shortcut">自定义快捷键</label>
+        <div class="wdfx-shortcut-row">
+          <input type="text" id="wdfx-shortcut" class="wdfx-input wdfx-shortcut-input" readonly placeholder="未设置（使用浏览器快捷键 Alt+D）" autocomplete="off" spellcheck="false" title="点击后按下组合键，例如 Ctrl+Shift+K" />
+          <button type="button" id="wdfx-shortcut-clear" class="wdfx-btn wdfx-btn-ghost">清除</button>
+        </div>
+        <p id="wdfx-shortcut-error" class="wdfx-field-error" hidden>快捷键至少需要一个修饰键（Ctrl/Alt/Shift/Meta）或功能键</p>
+        <p class="wdfx-field-hint">浏览器级快捷键默认 Alt+D，可在 chrome://extensions/shortcuts 修改；此处设置的是网页内快捷键。</p>
+      </div>
+
       <!-- 最大上下文长度 -->
       <div class="wdfx-field">
         <label class="wdfx-label" for="wdfx-context">最大上下文长度（字符）</label>

@@ -37,6 +37,8 @@ README.md / LOGS.md / docs/SPEC.md
 | maxContextChars | number | 30000 |
 | explainLanguage | string | '中文' |
 | customEndpoint | string | 'https://api.deepseek.com/chat/completions' |
+| showFloatingButton | boolean | true |
+| customShortcut | string | ''（空 = 关闭，使用浏览器快捷键 Alt+D） |
 
 ## 消息协议（content ↔ background）
 
@@ -108,3 +110,32 @@ fetch(customEndpoint, {
 - 注释中文，每个模块顶部一行职责说明
 - 所有样式类/ID 使用 `wdfx-` 前缀
 - 错误信息对用户友好（中文）
+
+
+## v0.2.0 设置页增强契约
+
+### options_ui
+- manifest 中 `options_ui.open_in_tab: true`：设置页在独立标签页打开。
+
+### 新增存储 key
+| key | 类型 | 默认 | 说明 |
+|---|---|---|---|
+| showFloatingButton | boolean | true | 是否在选中文字右下角显示悬浮放大镜按钮 |
+| customShortcut | string | '' | 自定义网页内快捷键，如 "Alt+Shift+K"；空字符串表示关闭（此时依赖浏览器快捷键，默认 Alt+D） |
+
+### 自定义快捷键规范（content 与 options 必须一致）
+- 规范格式：修饰键按固定顺序 `Ctrl`、`Alt`、`Shift`、`Meta`，用 `+` 连接，最后是主键。例：`Ctrl+Shift+K`、`Alt+Shift+F5`。
+- 主键归一化：`event.key` 为单个可打印字符时用大写（字母/数字/标点）；否则使用命名键：F1-F24、Space、Enter、Tab、Backspace、Delete、Home、End、PageUp、PageDown、ArrowUp、ArrowDown、ArrowLeft、ArrowRight。
+- 校验：必须至少包含一个修饰键（Ctrl/Alt/Shift/Meta），或主键是 F1-F24；否则视为无效并提示。
+- content 匹配：document 捕获阶段监听 keydown；把 `event.ctrlKey/altKey/shiftKey/metaKey` 和归一化后的 `event.key` 拼成规范串，与存储值全等才触发；触发时若存在有效选区则 `e.preventDefault()` 并执行释义，无选区则忽略。
+- 当 `customShortcut` 为空时，content 不注册自定义快捷键，仅依赖浏览器级命令（manifest commands 的 Alt+D）。
+
+### content 行为（v0.2.0）
+- 读取 `showFloatingButton`：为 false 时不再创建/显示悬浮按钮（隐藏已有），释义仍可通过快捷键触发。
+- 监听 `chrome.storage.onChanged` 实时刷新这两个设置（无需刷新页面）。
+- 原有 TRIGGER_LOOKUP（浏览器快捷键）与 LOOKUP 流程不变。
+
+### options 页面（v0.2.0）
+- 新增「显示放大镜图标」checkbox，绑定 `showFloatingButton`。
+- 新增「自定义快捷键」捕获输入框：点击聚焦后按组合键实时显示规范串；提供「清除」按钮（置空）；下方提示：浏览器级快捷键可在 chrome://extensions/shortcuts 修改。
+- 保存/加载包含新字段；其余原有字段与测试连接逻辑不变。

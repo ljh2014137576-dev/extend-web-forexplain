@@ -1,4 +1,4 @@
-/* content.js - 网页词典助手内容脚本：监听选区显示悬浮按钮，点击或快捷键触发释义并渲染 popover */
+/* content.js - 网页词典助手内容脚本：监听选区显示悬浮按钮，点击或自定义快捷键触发释义并渲染 popover（v0.2.0 支持悬浮按钮开关与自定义快捷键） */
 (function () {
   'use strict';
 
@@ -7,6 +7,9 @@
 
   let debounceTimer = null;
   let floatingBtn = null;
+  let showFloatingButton = true;          // v0.2.0：是否显示悬浮按钮（storage key，默认 true）
+  let customShortcut = '';                // v0.2.0：自定义快捷键规范串，空字符串 = 关闭（默认）
+  let customShortcutKeyHandler = null;    // 已注册的自定义快捷键处理器（用于动态注册/注销）
 
   /* ---------- 选区与悬浮按钮 ---------- */
 
@@ -45,6 +48,11 @@
 
   // 更新悬浮按钮：非空选区时显示在选区末尾（右下角）附近，选区为空时隐藏
   function updateFloatingButton() {
+    if (!showFloatingButton) {
+      // 设置关闭时不显示悬浮按钮（未创建则不创建），释义仍可通过快捷键触发
+      if (floatingBtn && floatingBtn.isConnected) floatingBtn.style.display = 'none';
+      return;
+    }
     const btn = getFloatingButton();
     const sel = getValidSelection();
     if (!sel) {
@@ -156,6 +164,78 @@
       });
     });
   }
+
+  /* ---------- v0.2.0：设置读取与自定义快捷键 ---------- */
+
+  // 主键归一化：单个可打印字符用大写；空格与多字符键使用命名键；其余返回 null（不参与匹配）
+  function normalizeKeyName(key) {
+    if (key === ' ') return 'Space';
+    if (key && key.length === 1) return key.toUpperCase();
+    const named = 'F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 F13 F14 F15 F16 F17 F18 F19 F20 F21 F22 F23 F24 Space Enter Tab Backspace Delete Home End PageUp PageDown ArrowUp ArrowDown ArrowLeft ArrowRight'.split(' ');
+    return named.indexOf(key) !== -1 ? key : null;
+  }
+
+  // 把 keydown 事件拼成规范快捷键串：修饰键固定顺序 Ctrl、Alt、Shift、Meta，最后主键
+  function buildShortcutString(e) {
+    const key = normalizeKeyName(e.key);
+    if (!key) return null;
+    const parts = [];
+    if (e.ctrlKey) parts.push('Ctrl');
+    if (e.altKey) parts.push('Alt');
+    if (e.shiftKey) parts.push('Shift');
+    if (e.metaKey) parts.push('Meta');
+    parts.push(key);
+    return parts.join('+');
+  }
+
+  // 自定义快捷键（document 捕获阶段）：规范串与存储值全等才触发；有有效选区才阻止默认并释义，无选区忽略
+  function onCustomShortcutKeydown(e) {
+    if (!customShortcut) return;
+    if (e.isComposing) return; // 输入法组合期间不触发，避免误触发
+    if (buildShortcutString(e) !== customShortcut) return;
+    const sel = getValidSelection();
+    if (!sel) return; // 无有效选区则忽略，不阻止默认行为
+    e.preventDefault();
+    lookupSelection();
+  }
+
+  // 动态注册/注销自定义快捷键监听：customShortcut 为空时不注册（仅依赖浏览器级快捷键）
+  function applyCustomShortcutListener() {
+    if (customShortcutKeyHandler) {
+      document.removeEventListener('keydown', customShortcutKeyHandler, true);
+      customShortcutKeyHandler = null;
+    }
+    if (!customShortcut) return;
+    customShortcutKeyHandler = onCustomShortcutKeydown;
+    document.addEventListener('keydown', customShortcutKeyHandler, true);
+  }
+
+  // 读取 v0.2.0 新增设置（showFloatingButton / customShortcut）存入模块变量并应用
+  function loadV020Settings() {
+    return new Promise(function (resolve) {
+      chrome.storage.local.get({ showFloatingButton: true, customShortcut: '' }, function (items) {
+        if (chrome.runtime.lastError) { resolve(); return; }
+        showFloatingButton = items.showFloatingButton !== false;
+        customShortcut = typeof items.customShortcut === 'string' ? items.customShortcut : '';
+        applyCustomShortcutListener();
+        updateFloatingButton();
+        resolve();
+      });
+    });
+  }
+
+  // 实时刷新这两个设置：用户在设置页修改后无需刷新页面即生效
+  chrome.storage.onChanged.addListener(function (changes, areaName) {
+    if (areaName !== 'local') return;
+    if (changes.showFloatingButton) {
+      showFloatingButton = changes.showFloatingButton.newValue !== false;
+      updateFloatingButton();
+    }
+    if (changes.customShortcut) {
+      customShortcut = typeof changes.customShortcut.newValue === 'string' ? changes.customShortcut.newValue : '';
+      applyCustomShortcutListener();
+    }
+  });
 
   /* ---------- 简易 Markdown 渲染 ---------- */
 
@@ -328,6 +408,9 @@
   document.addEventListener('scroll', scheduleButtonUpdate, true);
   window.addEventListener('resize', scheduleButtonUpdate);
 
-  // 初始隐藏按钮（等用户产生选区后再显示）
-  if (document.body) getFloatingButton().style.display = 'none';
+  // 加载 v0.2.0 设置（showFloatingButton / customShortcut）并应用：
+  // showFloatingButton 开启时初始隐藏按钮（等用户产生选区后再显示）；关闭时不创建
+  loadV020Settings().then(function () {
+    if (document.body && showFloatingButton) getFloatingButton().style.display = 'none';
+  });
 })();
