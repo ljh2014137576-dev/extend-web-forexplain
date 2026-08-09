@@ -32,7 +32,7 @@
   - renderMarkdown XSS 安全验证通过（HTML 先转义再渲染）
 
 ### 提交
-- `[待填写]` feat: 完成词典插件实现（manifest/background/content/options/popup）+ 验证脚本
+- `de8aa99` feat: 完成词典插件实现（manifest/background/content/options/popup）+ 验证脚本
 
 ### 下一步
 - 在浏览器中加载扩展（chrome://extensions → 开发者模式 → 加载已解压），用真实 DeepSeek API Key 联调
